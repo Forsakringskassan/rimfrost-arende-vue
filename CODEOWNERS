@@ -1,0 +1,10 @@
+# This is a CODEOWNERS file.
+# Lines starting with '#' are comments.
+# Each line is a file pattern followed by one or more owners.
+
+# Global owner for the whole repository
+#* @username-or-team
+* @LisaWedin-Ductus @julolsso @dvitamin @MCFK
+
+# Example folder-specific owner
+#/docs/ @org/doc-team

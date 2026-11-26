@@ -1,0 +1,5 @@
+/* This file is managed by @forsakringskassan/vue-lib-template. Changes will be overwritten! */
+
+{
+    "extends": "@forsakringskassan/vite-lib-config/tsconfig.selectors.json"
+}

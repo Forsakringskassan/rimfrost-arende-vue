@@ -1,0 +1,15 @@
+/* This file is managed by @forsakringskassan/vue-lib-template. Changes will be overwritten! */
+
+{
+    "extends": "@forsakringskassan/vite-lib-config/tsconfig.lib.json",
+    "compilerOptions": {
+        "paths": {
+            // prettier-ignore
+            "@forsakringskassan/rimfrost-arende-vue/selectors": [
+                "./src/selectors/index.ts"
+            ],
+            // prettier-ignore
+            "@forsakringskassan/rimfrost-arende-vue": ["./src/index.ts"]
+        }
+    }
+}

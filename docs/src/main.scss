@@ -1,0 +1,11 @@
+@use "@forsakringskassan/docs-generator/style.css";
+@use "@fkui/design";
+@use "@fkui/design/lib/fonts.css";
+@use "@forsakringskassan/docs-live-example";
+@use "../../src/theme";
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}

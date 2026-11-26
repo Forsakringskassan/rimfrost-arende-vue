@@ -1,0 +1,25 @@
+/* This file is managed by @forsakringskassan/vue-lib-template. Changes will be overwritten! */
+
+{
+    "extends": ["@fkui/tsconfig/recommended", "@fkui/tsconfig/cypress"],
+    "compilerOptions": {
+        "rootDir": "..",
+        "types": [
+            "cypress",
+            "node",
+            "vite/client",
+            "@forsakringskassan/cypress-config/support",
+            "@forsakringskassan/cypress-visual-regression/commands",
+            "mocha"
+        ],
+        "typeRoots": ["../node_modules", "../node_modules/@types", "./types"],
+        "paths": {
+            // prettier-ignore
+            "@forsakringskassan/rimfrost-arende-vue/selectors": [
+                "./src/selectors/index.ts"
+            ],
+            "@forsakringskassan/rimfrost-arende-vue": ["./src/index.ts"]
+        }
+    },
+    "include": ["**/*.ts"]
+}

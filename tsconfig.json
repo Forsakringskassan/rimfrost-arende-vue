@@ -1,0 +1,16 @@
+/* This file is managed by @forsakringskassan/vue-lib-template. Changes will be overwritten! */
+
+{
+    "extends": "@forsakringskassan/vite-lib-config/tsconfig.root.json",
+    "references": [
+        {
+            "path": "./tsconfig.lib.json"
+        },
+        {
+            "path": "./tsconfig.cypress.json"
+        },
+        {
+            "path": "./tsconfig.selectors.json"
+        }
+    ]
+}
