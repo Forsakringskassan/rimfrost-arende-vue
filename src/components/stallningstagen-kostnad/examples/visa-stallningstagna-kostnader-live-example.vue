@@ -2,12 +2,53 @@
 import { computed, ref } from "vue";
 import { FFieldset, FRadioField, FTextField } from "@fkui/vue";
 import { LiveExample } from "@forsakringskassan/docs-live-example";
-import VisaStallningstagnaKostnader from "../VisaStallningstagnaKostnader.vue";
-import { stallningstagnaKostnader } from "../kostnad-data.ts";
+import {
+    type StallningstagenKostnad,
+    VisaStallningstagnaKostnader,
+} from "@forsakringskassan/rimfrost-arende-vue";
 
 const selectable = ref<"single" | "multi" | undefined>();
 
-const mockStallningstagnaKostnader = stallningstagnaKostnader;
+const mockStallningstagnaKostnader: StallningstagenKostnad[] = [
+    {
+        bedomdIKostnadTyp: "boendekostnad",
+        bedomdKostnadBelopp: 3500,
+        bedomdKostnadFrom: "2027-03-01",
+        bedomdKostnadDatum: "2026-11-24",
+        periodisering: "månad",
+    },
+    {
+        bedomdIKostnadTyp: "boendekostnad",
+        bedomdKostnadBelopp: 3000,
+        bedomdKostnadFrom: "2026-12-01",
+        bedomdkostnadTom: "2027-03-01",
+        bedomdKostnadDatum: "2026-11-24",
+        periodisering: "månad",
+    },
+    {
+        bedomdIKostnadTyp: "boendekostnad",
+        bedomdKostnadBelopp: 2500,
+        bedomdKostnadFrom: "2026-06-01",
+        bedomdkostnadTom: "2026-12-01",
+        bedomdKostnadDatum: "2026-11-24",
+        periodisering: "månad",
+    },
+    {
+        bedomdIKostnadTyp: "boendekostnad",
+        bedomdKostnadBelopp: 2000,
+        bedomdKostnadFrom: "2025-01-01",
+        bedomdkostnadTom: "2026-06-01",
+        bedomdKostnadDatum: "2026-11-24",
+        periodisering: "månad",
+    },
+    {
+        bedomdIKostnadTyp: "forsorjningskostnad",
+        bedomdKostnadBelopp: 5321,
+        bedomdKostnadFrom: "2025-01-01",
+        bedomdKostnadDatum: "2026-11-24",
+        periodisering: "månad",
+    },
+];
 
 const selectedRows = ref([]);
 
