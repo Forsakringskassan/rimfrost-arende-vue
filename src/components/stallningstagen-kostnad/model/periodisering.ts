@@ -1,5 +1,5 @@
 /**
- * Periodisering (Mimer: StallningstagnaPeriodiseringer)
+ * Periodisering
  *
  * @public
  */

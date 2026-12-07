@@ -1,5 +1,5 @@
 /**
- * Kostnadstyp (Mimer: StallningstagnaKostnadstyper)
+ * StallningstagnaKostnadstyper
  *
  * @public
  */
@@ -7,7 +7,7 @@ export type StallningstagnaKostnadstyper =
     "boendekostnad" | "forsorjningskostnad";
 
 /**
- * Visningstext för kostnadstyp.
+ * Visningstext för StallningstagnaKostnadstyper.
  *
  * @public
  */
@@ -18,7 +18,7 @@ export const KOSTNADSTYP_ETIKETT: Record<StallningstagnaKostnadstyper, string> =
     };
 
 /**
- * Visningstext för Kostnadstyp som en lista av strängar.
+ * Visningstext för StallningstagnaKostnadstyper som en lista av strängar.
  * Används främst för att definiera 'options' för kostnadstyp-
  * kolumnens dropplista.
  *

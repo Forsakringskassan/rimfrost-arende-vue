@@ -17,25 +17,19 @@ const selectedRows = defineModel<StallningstagenKostnad[]>("selectedRows", {
  * Används när handläggaren behöver se eller välja en eller flera
  * ställningstagna kostnader.
  */
-withDefaults(
-    defineProps<{
-        /** De ställningstagna kostnader som ska visas i tabellen. */
-        kostnader: StallningstagenKostnad[];
-        /**
-         * Gör raderna valbara.
-         * - `"single"` — endast en rad
-         * - `"multi"` — flera rader
-         * - undefined — avstängt
-         */
-        selectable?: "single" | "multi";
-        /** Ange egen rubrik på modulen. Default är "Ställningstagna kostnader" */
-        rubrik?: string;
-    }>(),
-    {
-        selectable: undefined,
-        rubrik: "Ställningstagna kostnader",
-    },
-);
+const { selectable = undefined, rubrik = "Ställningstagna kostnader" } = defineProps<{
+    /** De ställningstagna kostnader som ska visas i tabellen. */
+    kostnader: StallningstagenKostnad[];
+    /**
+     * Gör raderna valbara.
+     * - `"single"` — endast en rad
+     * - `"multi"` — flera rader
+     * - undefined — avstängt
+     */
+    selectable?: "single" | "multi";
+    /** Ange egen rubrik på modulen. Default är "Ställningstagna kostnader" */
+    rubrik?: string;
+}>();
 
 const columns = defineTableColumns<StallningstagenKostnad>([
     {
