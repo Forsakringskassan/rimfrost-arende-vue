@@ -1,5 +1,5 @@
 {
-    "extends": ["local>npm-packages/renovate-config-fk:lib"],
+    "extends": ["local>forsakringskassan/renovate-config"],
     "lockFileMaintenance": {
         "enabled": true
     },
