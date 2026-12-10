@@ -74,8 +74,8 @@
     "start:docs": "npm start -w docs",
     "stylelint": "stylelint \"src/**/*.{css,scss,vue}\"",
     "stylelint:fix": "npm run stylelint -- --fix",
-    "test": "vitest run",
-    "unit": "vitest run --no-coverage"
+    "test": "vitest run --passWithNoTests",
+    "unit": "vitest run --no-coverage --passWithNoTests"
   },
   "allowScripts": {
     "@parcel/watcher": false,

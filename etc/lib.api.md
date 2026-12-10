@@ -9,11 +9,6 @@ import { ComponentProvideOptions } from 'vue';
 import { DefineComponent } from 'vue';
 import { PublicProps } from 'vue';
 
-// Warning: (ae-forgotten-export) The symbol "__VLS_export" needs to be exported by the entry point index.d.ts
-//
-// @public (undocumented)
-export const FcCatInfo: typeof __VLS_export;
-
 // @public
 export interface StallningstagenKostnad {
     // Warning: (ae-forgotten-export) The symbol "StallningstagnaKostnadstyper" needs to be exported by the entry point index.d.ts
@@ -34,10 +29,10 @@ export interface StallningstagenKostnad {
     periodisering: Periodisering;
 }
 
-// Warning: (ae-forgotten-export) The symbol "__VLS_export_2" needs to be exported by the entry point index.d.ts
+// Warning: (ae-forgotten-export) The symbol "__VLS_export" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
-export const VisaStallningstagnaKostnader: typeof __VLS_export_2;
+export const VisaStallningstagnaKostnader: typeof __VLS_export;
 
 // (No @packageDocumentation comment for this package)
 
