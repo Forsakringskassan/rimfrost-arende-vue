@@ -1,6 +1,6 @@
 {
   "name": "@forsakringskassan/rimfrost-arende-vue",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Rimfrost Ärende module library",
   "keywords": [
     "template",
