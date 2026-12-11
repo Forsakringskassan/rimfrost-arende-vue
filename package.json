@@ -128,7 +128,7 @@
     "@forsakringskassan/stylelint-config": "3.6.1",
     "@forsakringskassan/vite-lib-config": "6.0.2",
     "@forsakringskassan/vitest-config-jsdom": "5.1.0",
-    "@forsakringskassan/vue-lib-template": "1.11.18",
+    "@forsakringskassan/vue-lib-template": "1.12.0",
     "@html-validate/release-scripts": "7.6.22",
     "@types/node": "24.19.2",
     "@typescript/native": "npm:typescript@7.0.2",
