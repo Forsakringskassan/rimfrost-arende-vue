@@ -10,7 +10,7 @@ export const stallningstagnaKostnader: StallningstagenKostnad[] = [
         bedomdKostnadBelopp: 3500,
         bedomdKostnadFrom: "2027-03-01",
         bedomdKostnadDatum: "2026-11-24",
-        periodisering: "månad",
+        periodisering: "manad",
     },
     {
         bedomdIKostnadTyp: "boendekostnad",
@@ -18,7 +18,7 @@ export const stallningstagnaKostnader: StallningstagenKostnad[] = [
         bedomdKostnadFrom: "2026-12-01",
         bedomdkostnadTom: "2027-03-01",
         bedomdKostnadDatum: "2026-11-24",
-        periodisering: "månad",
+        periodisering: "manad",
     },
     {
         bedomdIKostnadTyp: "boendekostnad",
@@ -26,7 +26,7 @@ export const stallningstagnaKostnader: StallningstagenKostnad[] = [
         bedomdKostnadFrom: "2026-06-01",
         bedomdkostnadTom: "2026-12-01",
         bedomdKostnadDatum: "2026-11-24",
-        periodisering: "månad",
+        periodisering: "manad",
     },
     {
         bedomdIKostnadTyp: "boendekostnad",
@@ -34,13 +34,13 @@ export const stallningstagnaKostnader: StallningstagenKostnad[] = [
         bedomdKostnadFrom: "2025-01-01",
         bedomdkostnadTom: "2026-06-01",
         bedomdKostnadDatum: "2026-11-24",
-        periodisering: "månad",
+        periodisering: "manad",
     },
     {
         bedomdIKostnadTyp: "forsorjningskostnad",
         bedomdKostnadBelopp: 5321,
         bedomdKostnadFrom: "2025-01-01",
         bedomdKostnadDatum: "2026-11-24",
-        periodisering: "månad",
+        periodisering: "manad",
     },
 ];

@@ -3,7 +3,7 @@
  *
  * @public
  */
-export type Periodisering = "månad" | "vecka" | "dag" | "engångs";
+export type Periodisering = "manad" | "vecka" | "dag" | "engangs";
 
 /**
  * Visningstext för periodisering.
@@ -11,22 +11,8 @@ export type Periodisering = "månad" | "vecka" | "dag" | "engångs";
  * @public
  */
 export const PERIODISERING_ETIKETT: Record<Periodisering, string> = {
-    månad: "Månad",
+    manad: "Månad",
     vecka: "Vecka",
     dag: "Dag",
-    engångs: "Engångskostnad",
+    engangs: "Engångs",
 };
-
-/**
- * Visningstext för periodisering som en lista av strängar.
- * Används främst för att definiera 'options' för periodisering-
- * kolumnens dropplista.
- *
- * @public
- */
-export const PeriodiseringEtiketter = [
-    "Månad",
-    "Vecka",
-    "Dag",
-    "Engångskostnad",
-];

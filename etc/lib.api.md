@@ -9,10 +9,30 @@ import { ComponentProvideOptions } from 'vue';
 import { DefineComponent } from 'vue';
 import { PublicProps } from 'vue';
 
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_7" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const AndraStallningstagenKostnadFormModal: typeof __VLS_export_7;
+
 // Warning: (ae-forgotten-export) The symbol "__VLS_export" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
 export const FcCatInfo: typeof __VLS_export;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_6" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const NyStallningstagenKostnadFormModal: typeof __VLS_export_6;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_4" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const RedigeraInlineStallningstagnaKostnader: typeof __VLS_export_4;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_5" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const RedigeraModalStallningstagnaKostnader: typeof __VLS_export_5;
 
 // @public
 export interface StallningstagenKostnad {
@@ -33,6 +53,11 @@ export interface StallningstagenKostnad {
     // (undocumented)
     periodisering: Periodisering;
 }
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_3" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const StallningstagnaKostnader: typeof __VLS_export_3;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_2" needs to be exported by the entry point index.d.ts
 //

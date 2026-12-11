@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FTable, defineTableColumns } from "@fkui/vue";
+import { FSortFilterDataset, FTable, defineTableColumns } from "@fkui/vue";
 import { PERIODISERING_ETIKETT } from "./model/periodisering";
 import { type StallningstagenKostnad } from "./model/stallningstagen-kostnad";
 import { KOSTNADSTYP_ETIKETT } from "./model/stallningstagna-kostnadstyper";
@@ -17,7 +17,11 @@ const selectedRows = defineModel<StallningstagenKostnad[]>("selectedRows", {
  * Används när handläggaren behöver se eller välja en eller flera
  * ställningstagna kostnader.
  */
-const { selectable = undefined, rubrik = "Ställningstagna kostnader" } = defineProps<{
+const {
+    selectable = undefined,
+    rubrik = "Ställningstagna kostnader",
+    sortable,
+} = defineProps<{
     /** De ställningstagna kostnader som ska visas i tabellen. */
     kostnader: StallningstagenKostnad[];
     /**
@@ -29,6 +33,8 @@ const { selectable = undefined, rubrik = "Ställningstagna kostnader" } = define
     selectable?: "single" | "multi";
     /** Ange egen rubrik på modulen. Default är "Ställningstagna kostnader" */
     rubrik?: string;
+    /** Aktiverar FSortFilterDataset (sökruta + sortering). */
+    sortable?: boolean;
 }>();
 
 const columns = defineTableColumns<StallningstagenKostnad>([
@@ -65,11 +71,25 @@ const columns = defineTableColumns<StallningstagenKostnad>([
         type: "text:date",
     },
 ]);
+// TODO: Låt konsumenten välja vilka attribut som ska vara sorterbara
+const sortableAttributes = {
+    bedomdKostnadBelopp: "Belopp",
+    bedomdKostnadFrom: "Fr.o.m",
+    bedomdkostnadTom: "T.o.m",
+    bedomdKostnadDatum: "Datum",
+};
 </script>
 
 <template>
     <div data-test="kostnader-container">
         <h2 id="rubrik">{{ rubrik }}</h2>
+        <f-sort-filter-dataset
+            v-if="sortable"
+            :data="kostnader"
+            :sortable-attributes
+            show-sort
+            show-filter
+        ></f-sort-filter-dataset>
         <f-table
             v-model:selected-rows="selectedRows"
             :rows="kostnader"
