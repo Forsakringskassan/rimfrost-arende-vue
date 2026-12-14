@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.0.1](https://github.com/Forsakringskassan/rimfrost-arende-vue/compare/v1.0.0...v1.0.1) (2026-12-14)
+
+### Bug Fixes
+
+* add missing .npmrc (refs SFKUI-6500) ([f4c2828](https://github.com/Forsakringskassan/rimfrost-arende-vue/commit/f4c282896a3b3b7805d65284e6847c7c2e97dd6d))
+
 ## 1.0.0 (2026-12-10)
 
 ### Features
