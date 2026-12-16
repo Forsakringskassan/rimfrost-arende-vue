@@ -10,4 +10,4 @@ A useful commit contains the implementation and its verification. Avoid mixing d
 
 ## Release process
 
-TODO: Document the release process.
+attgora: Document the release process.

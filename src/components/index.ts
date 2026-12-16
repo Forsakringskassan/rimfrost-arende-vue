@@ -1,2 +1,2 @@
 export * from "./guide";
-export * from "./stallningstagen-kostnad";
+export * from "./stallningstagna-kostnader";

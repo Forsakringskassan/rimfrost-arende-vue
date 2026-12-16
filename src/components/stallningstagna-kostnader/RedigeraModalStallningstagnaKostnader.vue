@@ -12,9 +12,9 @@ import {
 } from "@fkui/vue";
 import AndraStallningstagenKostnadFormModal from "./AndraStallningstagenKostnadFormModal.vue";
 import NyStallningstagenKostnadFormModal from "./NyStallningstagenKostnadFormModal.vue";
-import { PERIODISERING_ETIKETT } from "./model/periodisering";
-import { type StallningstagenKostnad } from "./model/stallningstagen-kostnad";
-import { KOSTNADSTYP_ETIKETT } from "./model/stallningstagna-kostnadstyper";
+import { PERIODISERING_ETIKETT } from "./model/periodisering.ts";
+import { type StallningstagenKostnad } from "./model/stallningstagen-kostnad.ts";
+import { KOSTNADSTYP_ETIKETT } from "./model/stallningstagna-kostnadstyper.ts";
 
 /**
  * Tvåvägs-bindning för raderna i tabellen
@@ -65,12 +65,12 @@ const columns = defineTableColumns([
     },
     {
         key: "bedomdKostnadFrom",
-        header: "Fr.o.m",
+        header: "Från och med",
         type: "text:date",
     },
     {
         key: "bedomdkostnadTom",
-        header: "T.o.m",
+        header: "Till och med",
         type: "text:date",
     },
     {
@@ -85,43 +85,45 @@ const columns = defineTableColumns([
         type: "text:date",
     },
     {
-        type: "menu",
-        header: "Åtgärd",
-        screenreaderText: (row: StallningstagenKostnad) =>
-            `Visa åtgärder för ${row.bedomdIKostnadTyp} med from ${row.bedomdKostnadFrom}`,
-        actions: [
-            {
-                label: "Ändra",
-                icon: "pen",
-                onClick: (row: StallningstagenKostnad) => {
-                    crud.value?.updateItem(row);
-                },
-            },
-            {
-                label: "Ta bort",
-                icon: "trashcan",
-                onClick: (row: StallningstagenKostnad) => {
-                    crud.value?.deleteItem(row);
-                },
-            },
-        ],
+        type: "button",
+        header: "Ändra",
+        icon: "pen",
+        size: "shrink",
+        screenreaderText() {
+            return "Ändra rad";
+        },
+        onClick(row: StallningstagenKostnad) {
+            crud.value?.updateItem(row);
+        },
+    },
+    {
+        type: "button",
+        header: "Ta bort",
+        icon: "trashcan",
+        size: "shrink",
+        screenreaderText() {
+            return "Ta bort rad";
+        },
+        onClick(row: StallningstagenKostnad) {
+            crud.value?.deleteItem(row);
+        },
     },
 ]);
 
 const crud = useTemplateRef("crud");
 const { formModal, confirmModal } = useModal();
 
-// TODO: Låt konsumenten välja vilka attribut som ska vara sorterbara
+// attgora: Låt konsumenten välja vilka attribut som ska vara sorterbara
 const sortableAttributes = {
     bedomdKostnadBelopp: "Belopp",
-    bedomdKostnadFrom: "Fr.o.m",
-    bedomdkostnadTom: "T.o.m",
+    bedomdKostnadFrom: "Från och med",
+    bedomdkostnadTom: "Till och med",
     bedomdKostnadDatum: "Datum",
 };
 
 async function onCreate(commit: FCrudDatasetCommitCreate<StallningstagenKostnad>): Promise<void> {
     try {
-        const dagensDatum: string = new Date().toISOString();
+        const dagensDatum: string = new Date().toLocaleDateString();
         const nyKostnad = await formModal<StallningstagenKostnad>(NyStallningstagenKostnadFormModal, {
             props: {
                 heading: "Lägg till kostnad",
@@ -129,7 +131,6 @@ async function onCreate(commit: FCrudDatasetCommitCreate<StallningstagenKostnad>
                 datum: dagensDatum,
             },
         });
-        console.log("Post model to backend", nyKostnad);
         commit(nyKostnad, `${nyKostnad.bedomdIKostnadTyp} med belopp ${nyKostnad.bedomdKostnadBelopp} har lagts till`);
     } catch {
         /* user cancelled */
@@ -144,7 +145,6 @@ async function onUpdate(
         const modified = await formModal<StallningstagenKostnad>(AndraStallningstagenKostnadFormModal, {
             props: { heading: "Ändra kostnad", confirmText: "Spara", value: kostnad },
         });
-        console.log("Post model to backend", modified);
         commit(modified, `${modified.bedomdIKostnadTyp} med belopp ${modified.bedomdKostnadBelopp} har ändrats`);
     } catch {
         /* user cancelled */
@@ -154,7 +154,7 @@ async function onUpdate(
 async function onDelete(kostnad: StallningstagenKostnad, commit: FCrudDatasetCommitDelete): Promise<void> {
     const confirmed = await confirmModal({
         heading: "Ta bort kostnad",
-        content: `Vill du verkligen radera ${kostnad.bedomdIKostnadTyp} med belopp ${kostnad.bedomdKostnadBelopp}?`,
+        content: `Vill du verkligen radera ${kostnad.bedomdIKostnadTyp} med belopp ${kostnad.bedomdKostnadBelopp}kr?`,
         confirm: "Ja, ta bort",
         dismiss: "Nej, avbryt",
     });
@@ -162,7 +162,6 @@ async function onDelete(kostnad: StallningstagenKostnad, commit: FCrudDatasetCom
         return;
     }
 
-    console.log("Delete model from backend", kostnad);
     commit(`${kostnad.bedomdIKostnadTyp} med belopp ${kostnad.bedomdKostnadBelopp} har tagits bort`);
 }
 </script>
@@ -181,6 +180,7 @@ async function onDelete(kostnad: StallningstagenKostnad, commit: FCrudDatasetCom
                 ></f-table>
             </template>
         </f-sort-filter-dataset>
-        <f-table v-else :rows="kostnader" :columns></f-table>
+        <f-table v-else v-model:selected-rows="selectedRows" :rows="kostnader" :columns :selectable></f-table>
+        <template #add-button> Lägg till ny <span class="sr-only">kostnad</span> </template>
     </f-crud-dataset>
 </template>

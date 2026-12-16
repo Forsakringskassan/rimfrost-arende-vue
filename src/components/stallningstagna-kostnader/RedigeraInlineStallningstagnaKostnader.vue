@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTemplateRef, watch } from "vue";
+import { useTemplateRef } from "vue";
 import { assertRef } from "@fkui/logic";
 import { FButton, FSortFilterDataset, FTable, defineTableColumns, removeTableRows, useModal } from "@fkui/vue";
 import { type Periodisering, PERIODISERING_ETIKETT } from "./model/periodisering";
@@ -78,13 +78,13 @@ const columns = defineTableColumns([
     },
     {
         key: "bedomdKostnadFrom",
-        header: "Fr.o.m",
+        header: "Från och med",
         type: "text:date",
         editable: true,
     },
     {
         key: "bedomdkostnadTom",
-        header: "T.o.m",
+        header: "Till och med",
         type: "text:date",
         editable: true,
     },
@@ -134,7 +134,7 @@ const columns = defineTableColumns([
 
 function onAddRow(): void {
     const dagensDatum: string = new Date().toLocaleDateString();
-    // TODO: gör så att den nya radens värden är null
+    // attgora: gör så att den nya radens värden är null
     kostnader.value.push({
         bedomdIKostnadTyp: "boendekostnad",
         bedomdKostnadBelopp: 0,
@@ -160,11 +160,11 @@ async function onRemoveRow(row: StallningstagenKostnad): Promise<void> {
         });
     }
 }
-// TODO: Låt konsumenten välja vilka attribut som ska vara sorterbara
+// attgora: Låt konsumenten välja vilka attribut som ska vara sorterbara
 const sortableAttributes = {
     bedomdKostnadBelopp: "Belopp",
-    bedomdKostnadFrom: "Fr.o.m",
-    bedomdkostnadTom: "T.o.m",
+    bedomdKostnadFrom: "Från och med",
+    bedomdkostnadTom: "Till och med",
     bedomdKostnadDatum: "Datum",
 };
 </script>
@@ -183,5 +183,7 @@ const sortableAttributes = {
         </template>
     </f-sort-filter-dataset>
     <f-table v-else ref="table" v-model:selected-rows="selectedRows" :rows="kostnader" :columns :selectable></f-table>
-    <f-button size="medium" variant="tertiary" data-test="add-row-button" @click="onAddRow"> + Lägg till ny </f-button>
+    <f-button size="medium" variant="secondary" data-test="add-row-button" @click="onAddRow">
+        Lägg till ny <span class="sr-only">kostnad</span>
+    </f-button>
 </template>

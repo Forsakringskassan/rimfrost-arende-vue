@@ -26,10 +26,11 @@ const {
     inline,
     selectable = undefined,
     sortable,
-    readonly = undefined,
+    readonly,
 } = defineProps<{
     /** Ange egen rubrik på modulen. Default är "Ställningstagna kostnader" */
     rubrik?: string;
+    /** Aktiverar inline-redigering i tabellen. */
     inline?: boolean;
     /** Aktiverar FSortFilterDataset (sökruta + sortering). */
     sortable?: boolean;
@@ -40,8 +41,10 @@ const {
      * - undefined — avstängt
      */
     selectable?: "single" | "multi" | undefined;
+    /** Låser tabellen i visningsläge. */
     readonly?: boolean;
 }>();
+// attgora: låt konsumenten dölja kolumner och välja vilka attribut som är sorterbara.
 </script>
 
 <template>

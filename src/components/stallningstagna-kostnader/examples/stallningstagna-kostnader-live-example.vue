@@ -116,14 +116,12 @@ const template = computed(() => {
             <template #default> Ändra rubrik </template>
         </f-text-field>
         <f-fieldset name="sortable-checkbox">
-            <template #label> Sorterbar </template>
-            <f-checkbox-field v-model="sortable" :value="true">
-                Sorterbar och filtrerbar
-            </f-checkbox-field>
+            <template #label> Sorterbar och filtrerbar </template>
+            <f-checkbox-field v-model="sortable" :value="true"> Ja </f-checkbox-field>
             <f-fieldset name="inline-radio">
                 <template #label> Redigeringsmetod </template>
                 <f-radio-field v-model="inline" :value="true"> Inline </f-radio-field>
-                <f-radio-field v-model="inline" :value="false"> Modal </f-radio-field>
+                <f-radio-field v-model="inline" :value="false"> Via modaler </f-radio-field>
             </f-fieldset>
         </f-fieldset>
         <f-fieldset name="selectable-radio">

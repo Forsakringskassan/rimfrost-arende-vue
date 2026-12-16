@@ -14,6 +14,26 @@ Det går att låsa modulen i visningsläge så att det inte går att redigera ra
 stallningstagna-kostnader-live-example.vue
 ```
 
+## Redigering
+
+### Via modaler
+
+```import
+stallningstagna-kostnader-modals-example.vue
+```
+
+### Inline
+
+```import
+stallningstagna-kostnader-inline-example.vue
+```
+
+## Visning
+
+```import
+stallningstagna-kostnader-readonly-example.vue
+```
+
 :::api
 vue:StallningstagnaKostnader
 :::

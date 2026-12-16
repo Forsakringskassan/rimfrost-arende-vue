@@ -51,12 +51,12 @@ const columns = defineTableColumns<StallningstagenKostnad>([
     },
     {
         key: "bedomdKostnadFrom",
-        header: "Fr.o.m",
+        header: "Från och med",
         type: "text:date",
     },
     {
         key: "bedomdkostnadTom",
-        header: "T.o.m",
+        header: "Till och med",
         type: "text:date",
     },
     {
@@ -71,11 +71,11 @@ const columns = defineTableColumns<StallningstagenKostnad>([
         type: "text:date",
     },
 ]);
-// TODO: Låt konsumenten välja vilka attribut som ska vara sorterbara
+// attgora: Låt konsumenten välja vilka attribut som ska vara sorterbara
 const sortableAttributes = {
     bedomdKostnadBelopp: "Belopp",
-    bedomdKostnadFrom: "Fr.o.m",
-    bedomdkostnadTom: "T.o.m",
+    bedomdKostnadFrom: "Från och med",
+    bedomdkostnadTom: "Till och med",
     bedomdKostnadDatum: "Datum",
 };
 </script>
@@ -83,14 +83,20 @@ const sortableAttributes = {
 <template>
     <div data-test="kostnader-container">
         <h2 id="rubrik">{{ rubrik }}</h2>
-        <f-sort-filter-dataset
-            v-if="sortable"
-            :data="kostnader"
-            :sortable-attributes
-            show-sort
-            show-filter
-        ></f-sort-filter-dataset>
+        <f-sort-filter-dataset v-if="sortable" :data="kostnader" :sortable-attributes show-sort show-filter>
+            <template #default="{ sortFilterResult }">
+                <f-table
+                    v-model:selected-rows="selectedRows"
+                    :rows="sortFilterResult"
+                    :columns
+                    :selectable
+                    aria-labelledby="rubrik"
+                    data-test="kostnader-tabell"
+                ></f-table>
+            </template>
+        </f-sort-filter-dataset>
         <f-table
+            v-else
             v-model:selected-rows="selectedRows"
             :rows="kostnader"
             :columns
