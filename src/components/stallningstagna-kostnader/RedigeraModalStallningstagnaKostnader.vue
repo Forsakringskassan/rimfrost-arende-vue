@@ -123,7 +123,7 @@ const sortableAttributes = {
 
 async function onCreate(commit: FCrudDatasetCommitCreate<StallningstagenKostnad>): Promise<void> {
     try {
-        const dagensDatum: string = new Date().toLocaleDateString();
+        const dagensDatum: string = new Date().toISOString().slice(0, 10);
         const nyKostnad = await formModal<StallningstagenKostnad>(NyStallningstagenKostnadFormModal, {
             props: {
                 heading: "Lägg till kostnad",

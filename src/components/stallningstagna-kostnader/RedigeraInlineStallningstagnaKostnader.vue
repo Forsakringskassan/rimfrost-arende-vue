@@ -133,7 +133,7 @@ const columns = defineTableColumns([
 ]);
 
 function onAddRow(): void {
-    const dagensDatum: string = new Date().toLocaleDateString();
+    const dagensDatum: string = new Date().toISOString().slice(0, 10);
     // attgora: gör så att den nya radens värden är null
     kostnader.value.push({
         bedomdIKostnadTyp: "boendekostnad",
@@ -170,20 +170,37 @@ const sortableAttributes = {
 </script>
 
 <template>
-    <h2 id="rubrik">{{ rubrik }}</h2>
-    <f-sort-filter-dataset v-if="sortable" :data="kostnader" :sortable-attributes show-sort show-filter>
-        <template #default="{ sortFilterResult }">
-            <f-table
-                ref="sortable-table"
-                v-model:selected-rows="selectedRows"
-                :rows="sortFilterResult"
-                :columns
-                :selectable
-            ></f-table>
-        </template>
-    </f-sort-filter-dataset>
-    <f-table v-else ref="table" v-model:selected-rows="selectedRows" :rows="kostnader" :columns :selectable></f-table>
-    <f-button size="medium" variant="secondary" data-test="add-row-button" @click="onAddRow">
-        Lägg till ny <span class="sr-only">kostnad</span>
-    </f-button>
+    <div>
+        <h2 id="rubrik">{{ rubrik }}</h2>
+        <f-sort-filter-dataset
+            v-if="sortable"
+            :data="kostnader"
+            :sortable-attributes
+            show-sort
+            show-filter
+            data-test="sort-filter-dataset"
+        >
+            <template #default="{ sortFilterResult }">
+                <f-table
+                    ref="sortable-table"
+                    v-model:selected-rows="selectedRows"
+                    :rows="sortFilterResult"
+                    :columns
+                    :selectable
+                ></f-table>
+            </template>
+        </f-sort-filter-dataset>
+        <f-table
+            v-else
+            ref="table"
+            v-model:selected-rows="selectedRows"
+            :rows="kostnader"
+            :columns
+            :selectable
+            data-test="inline-table"
+        ></f-table>
+        <f-button size="medium" variant="secondary" data-test="add-row-button" @click="onAddRow">
+            Lägg till ny <span class="sr-only">kostnad</span>
+        </f-button>
+    </div>
 </template>

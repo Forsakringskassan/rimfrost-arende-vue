@@ -5,7 +5,7 @@ layout: component
 component: StallningstagnaKostnader
 ---
 
-En modul för att redigera ställningstagna kostnader enligt Mimer-modellen.
+En modul för att visa och redigera ställningstagna kostnader enligt Mimer-modellen.
 Innehållet visas i den ordning som den skickas in i modulen.
 Det går att lägga till, ändra, och ta bort kostnader i tabellen.
 Det går att låsa modulen i visningsläge så att det inte går att redigera raderna.
