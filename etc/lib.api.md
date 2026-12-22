@@ -9,13 +9,35 @@ import { ComponentProvideOptions } from 'vue';
 import { DefineComponent } from 'vue';
 import { PublicProps } from 'vue';
 
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_12" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const AndraRollIYrkandeFormModal: typeof __VLS_export_12;
+
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_7" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
 export const AndraStallningstagenInkomstFormModal: typeof __VLS_export_7;
 
 // @public
+export type IdTyp = "PERSONNUMMER" | "ORGANISATIONSNUMMER";
+
+// @public
+export const IDTYP_ETIKETT: Record<IdTyp, string>;
+
+// @public
+export interface Individ {
+    idTyp: IdTyp;
+    varde: string;
+}
+
+// @public
 export const INKOMSTTYP_ETIKETT: Record<StallningstagnaInkomsttyper, string>;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_11" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const NyRollIYrkandeFormModal: typeof __VLS_export_11;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_6" needs to be exported by the entry point index.d.ts
 //
@@ -31,6 +53,24 @@ export const RedigeraInlineStallningstagnaInkomster: typeof __VLS_export_4;
 //
 // @public (undocumented)
 export const RedigeraModalStallningstagnaInkomster: typeof __VLS_export_5;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_10" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const RedigeraRollerIYrkande: typeof __VLS_export_10;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_8" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const RollerIYrkande: typeof __VLS_export_8;
+
+// @public
+export interface RollIYrkande {
+    id: string;
+    individ: Individ;
+    namn?: string;
+    yrkanderoll: YrkanderollTyper;
+}
 
 // @public
 export interface StallningstagenInkomst {
@@ -78,6 +118,11 @@ export const StallningstagnaInkomster: typeof __VLS_export_3;
 // @public
 export type StallningstagnaInkomsttyper = "pgi" | "bgi" | "hushallsinkomst" | "inkomstformaga-fore-skatt" | "inkomstformaga-efter-skatt" | "livranteunderlag" | "antagandeinkomst" | "berakningsunderlag-for-dagpenning-till-totalforsvarspliktiga";
 
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_9" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const VisaRollerIYrkande: typeof __VLS_export_9;
+
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_2" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
@@ -87,6 +132,12 @@ export const VisaStallningstagnaInkomster: typeof __VLS_export_2;
 //
 // @public (undocumented)
 export const VisaStallningstagnaKostnader: typeof __VLS_export;
+
+// @public
+export const YRKANDEROLL_ETIKETT: Record<YrkanderollTyper, string>;
+
+// @public
+export type YrkanderollTyper = "BAS_SOKANDE" | "BAS_DEN_SOM_INITIERAR_SAKFRAGAN" | "BAS_DEN_SOM_SAKFRAGAN_AVSER" | "BAS_DEN_SOM_VARDAS" | "BAS_OMBUD" | "BAS_STALLFORETRADARE";
 
 // (No @packageDocumentation comment for this package)
 
