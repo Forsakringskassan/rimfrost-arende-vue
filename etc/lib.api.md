@@ -9,6 +9,46 @@ import { ComponentProvideOptions } from 'vue';
 import { DefineComponent } from 'vue';
 import { PublicProps } from 'vue';
 
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_7" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const AndraStallningstagenInkomstFormModal: typeof __VLS_export_7;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_6" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const NyStallningstagenInkomstFormModal: typeof __VLS_export_6;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_4" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const RedigeraInlineStallningstagnaInkomster: typeof __VLS_export_4;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_5" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const RedigeraModalStallningstagnaInkomster: typeof __VLS_export_5;
+
+// @public
+export interface StallningstagenInkomst {
+    // (undocumented)
+    bedomdInkomstBelopp: number;
+    // (undocumented)
+    bedomdInkomstDatum: string;
+    // (undocumented)
+    bedomdInkomstFrom: string;
+    // (undocumented)
+    bedomdInkomstTom: string;
+    // Warning: (ae-forgotten-export) The symbol "StallningstagnaInkomsttyper" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    bedomdInkomstTyp: StallningstagnaInkomsttyper;
+    // Warning: (ae-forgotten-export) The symbol "Periodisering_2" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    periodisering: Periodisering_2;
+}
+
 // @public
 export interface StallningstagenKostnad {
     // Warning: (ae-forgotten-export) The symbol "StallningstagnaKostnadstyper" needs to be exported by the entry point index.d.ts
@@ -28,6 +68,16 @@ export interface StallningstagenKostnad {
     // (undocumented)
     periodisering: Periodisering;
 }
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_3" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const StallningstagnaInkomster: typeof __VLS_export_3;
+
+// Warning: (ae-forgotten-export) The symbol "__VLS_export_2" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export const VisaStallningstagnaInkomster: typeof __VLS_export_2;
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_export" needs to be exported by the entry point index.d.ts
 //
