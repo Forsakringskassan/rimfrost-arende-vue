@@ -1,5 +1,5 @@
 {
-    "extends": ["local>forsakringskassan/renovate-config"],
+    "extends": ["local>npm-packages/renovate-config-fk:lib"],
     "lockFileMaintenance": {
         "enabled": true
     },
@@ -48,5 +48,6 @@
         "vitest",
         "vue",
         "vue-tsc"
-    ]
+    ],
+    "enabledManagers": ["npm"]
 }
