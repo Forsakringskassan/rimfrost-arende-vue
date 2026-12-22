@@ -18,6 +18,7 @@ Rollerna är de gemensamma BAS-rollerna i Mimers referensdata `YrkanderollTyper`
 
 Modulen hämtar ingen data själv. Värdapplikationen skickar in kopplingarna med `v-model` och får tillbaka ändringarna samma väg.
 Nya kopplingar får ett nytt id (UUID) i modulen. Vid ändring behålls kopplingens id.
+Vid ändring uppdaterar FKUI:s `FCrudDataset` kopplingsobjektet på plats. Värdapplikationen bör därför inte dela objekten med en sparad ögonblicksbild.
 
 :::warning Kräver FKUI 7 för redigering
 Redigering använder `FCrudDataset` från FKUI 7. Visningsläget (`readonly`) fungerar även med FKUI 6.

@@ -115,6 +115,30 @@ describe("RollerIYrkande", () => {
         stang();
     });
 
+    it("visar felet om dubblett direkt när numret fylls i efter rollen", () => {
+        montera();
+        new FCrudDatasetPageObject().addButton().click();
+
+        cy.contains(".modal label", "Person").click();
+        cy.get('select[data-test="roll-select"]').select("Sökande");
+        cy.get('input[data-test="personnummer-input"]').type("850101-1236");
+        cy.get('input[data-test="personnummer-input"]').blur();
+        cy.get(".modal").should(
+            "contain.text",
+            "Personen eller organisationen har redan den här rollen.",
+        );
+
+        cy.get('input[data-test="personnummer-input"]').clear();
+        cy.get('input[data-test="personnummer-input"]').type("900315-4565");
+        cy.get('input[data-test="personnummer-input"]').blur();
+        cy.get(".modal").should(
+            "not.contain.text",
+            "Personen eller organisationen har redan den här rollen.",
+        );
+        cy.get(".modal button[type=submit]").click();
+        cy.get("#antal").should("have.text", "3");
+    });
+
     it("sparar inte när obligatoriska fält saknas", () => {
         montera();
         new FCrudDatasetPageObject().addButton().click();

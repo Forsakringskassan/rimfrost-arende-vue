@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
+import { ValidationService } from "@fkui/logic";
 import {
     FFieldset,
     FFormModal,
@@ -43,6 +44,22 @@ const rollValidering = computed(() => ({
         errorMessage: "Personen eller organisationen har redan den här rollen.",
     },
 }));
+
+/*
+ * FKUI validerar inte om fältet när valideringens konfiguration ändras. Ändras numret efter att
+ * rollen valts, validera rollen igen så att felet om dubblett visas eller försvinner direkt.
+ */
+const rollFalt = useTemplateRef<{ $el: HTMLElement }>("roll-falt");
+watch(rollValidering, async () => {
+    if (!roll.value.yrkanderoll) {
+        return;
+    }
+    await nextTick();
+    const select = rollFalt.value?.$el.querySelector("select");
+    if (select) {
+        await ValidationService.validateElement(select);
+    }
+});
 </script>
 
 <template>
@@ -74,6 +91,7 @@ const rollValidering = computed(() => ({
                 data-test="organisationsnummer-input"
             ></f-organisationsnummer-text-field>
             <f-select-field
+                ref="roll-falt"
                 v-model="roll.yrkanderoll"
                 v-validation.required.blacklist="rollValidering"
                 data-test="roll-select"

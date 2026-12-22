@@ -114,6 +114,21 @@ describe("upptagnaRoller", () => {
 });
 
 describe("nyttId", () => {
+    it("ska skapa ett UUID även utan crypto.randomUUID", () => {
+        expect.assertions(1);
+        Object.defineProperty(crypto, "randomUUID", {
+            value: undefined,
+            configurable: true,
+        });
+        try {
+            expect(nyttId()).toMatch(
+                /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/,
+            );
+        } finally {
+            Reflect.deleteProperty(crypto, "randomUUID");
+        }
+    });
+
     it("ska ge ett nytt UUID varje gång", () => {
         expect.assertions(2);
         const id = nyttId();
