@@ -1,6 +1,7 @@
 import { type DefineComponent, defineComponent, ref } from "vue";
 import { FCrudDatasetPageObject, FTablePageObject } from "@fkui/vue/cypress";
 import { stallningstagnaInkomster } from "./inkomst-data";
+import { dagensDatum } from "./model/dagens-datum";
 import { type StallningstagenInkomst } from "./model/stallningstagen-inkomst";
 import { StallningstagnaInkomster } from ".";
 
@@ -23,7 +24,7 @@ function montera(): void {
     cy.mount(createComponent());
 }
 
-const idag = new Date().toISOString().slice(0, 10);
+const idag = dagensDatum();
 
 describe("StallningstagnaInkomster via modaler", () => {
     it("lägger till en inkomst med dagens datum", () => {

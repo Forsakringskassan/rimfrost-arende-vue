@@ -2,6 +2,7 @@ import { type VueWrapper, shallowMount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import RedigeraInlineStallningstagnaInkomster from "./RedigeraInlineStallningstagnaInkomster.vue";
 import { stallningstagnaInkomster } from "./inkomst-data.ts";
+import { dagensDatum } from "./model/dagens-datum";
 import { type StallningstagenInkomst } from "./model/stallningstagen-inkomst";
 
 const confirmModal = vi.fn();
@@ -54,9 +55,7 @@ describe("RedigeraInlineStallningstagnaInkomster", () => {
     it("ska visa angiven rubrik", () => {
         expect.assertions(1);
         expect(
-            montera({ rubrik: "Inkomster i handläggningen" })
-                .get("#rubrik")
-                .text(),
+            montera({ rubrik: "Inkomster i handläggningen" }).get("h2").text(),
         ).toBe("Inkomster i handläggningen");
     });
 
@@ -105,22 +104,23 @@ describe("RedigeraInlineStallningstagnaInkomster", () => {
         ]);
     });
 
-    it("ska lägga till en ny rad med dagens datum", async () => {
-        expect.assertions(2);
+    it("ska lägga till en ny rad med dagens datum och skicka den till värden", async () => {
+        expect.assertions(3);
         const rader = kopia();
         const wrapper = montera({}, rader);
         const antal = stallningstagnaInkomster.length;
 
         await wrapper.get('[data-test="add-row-button"]').trigger("click");
 
-        expect(rader).toHaveLength(antal + 1);
-        expect(rader[antal].bedomdInkomstDatum).toBe(
-            new Date().toISOString().slice(0, 10),
-        );
+        const skickat = wrapper.emitted("update:modelValue")?.[0]?.[0] as
+            StallningstagenInkomst[] | undefined;
+        expect(skickat).toHaveLength(antal + 1);
+        expect(skickat?.[antal].bedomdInkomstDatum).toBe(dagensDatum());
+        expect(rader).toHaveLength(antal);
     });
 
     it("ska fråga innan en rad tas bort och behålla raden om man avbryter", async () => {
-        expect.assertions(2);
+        expect.assertions(3);
         const rader = kopia();
         const wrapper = montera({}, rader);
         confirmModal.mockResolvedValue(false);
@@ -133,5 +133,6 @@ describe("RedigeraInlineStallningstagnaInkomster", () => {
             );
         });
         expect(rader).toHaveLength(stallningstagnaInkomster.length);
+        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
     });
 });

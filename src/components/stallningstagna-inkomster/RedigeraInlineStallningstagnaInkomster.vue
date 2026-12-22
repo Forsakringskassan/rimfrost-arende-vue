@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { useTemplateRef } from "vue";
+import { useId, useTemplateRef } from "vue";
 import { assertRef } from "@fkui/logic";
-import { FButton, FSortFilterDataset, FTable, defineTableColumns, removeTableRows, useModal } from "@fkui/vue";
+import { FButton, FSortFilterDataset, FTable, defineTableColumns, useModal } from "@fkui/vue";
+import { dagensDatum } from "./model/dagens-datum";
 import { type Periodisering, PERIODISERING_ETIKETT } from "./model/periodisering";
 import { type StallningstagenInkomst } from "./model/stallningstagen-inkomst";
 import { type StallningstagnaInkomsttyper, INKOMSTTYP_ETIKETT } from "./model/stallningstagna-inkomsttyper";
@@ -41,7 +42,9 @@ const {
     selectable?: "single" | "multi" | undefined;
 }>();
 
-const tableRef = sortable ? useTemplateRef("sortable-table") : useTemplateRef("table");
+const rubrikId = useId();
+const sortableTableRef = useTemplateRef("sortable-table");
+const tableRef = useTemplateRef("table");
 
 const { confirmModal } = useModal();
 
@@ -138,20 +141,23 @@ const columns = defineTableColumns([
 ]);
 
 function onAddRow(): void {
-    const dagensDatum: string = new Date().toISOString().slice(0, 10);
     // attgora: gör så att den nya radens värden är tomma
-    inkomster.value.push({
-        bedomdInkomstTyp: "pgi",
-        bedomdInkomstBelopp: 0,
-        bedomdInkomstFrom: "",
-        bedomdInkomstTom: "",
-        periodisering: "manad",
-        bedomdInkomstDatum: dagensDatum,
-    });
+    inkomster.value = [
+        ...inkomster.value,
+        {
+            bedomdInkomstTyp: "pgi",
+            bedomdInkomstBelopp: 0,
+            bedomdInkomstFrom: "",
+            bedomdInkomstTom: "",
+            periodisering: "manad",
+            bedomdInkomstDatum: dagensDatum(),
+        },
+    ];
 }
 
 async function onRemoveRow(row: StallningstagenInkomst): Promise<void> {
-    assertRef(tableRef);
+    const aktuellTabell = sortable ? sortableTableRef : tableRef;
+    assertRef(aktuellTabell);
 
     const confirmed = await confirmModal({
         heading: "Ta bort inkomst",
@@ -161,8 +167,8 @@ async function onRemoveRow(row: StallningstagenInkomst): Promise<void> {
     });
 
     if (confirmed) {
-        tableRef.value.withTabstopBehaviour("row-removal", () => {
-            removeTableRows(inkomster.value, row);
+        aktuellTabell.value.withTabstopBehaviour("row-removal", () => {
+            inkomster.value = inkomster.value.filter((rad) => rad !== row);
         });
     }
 }
@@ -177,7 +183,7 @@ const sortableAttributes = {
 
 <template>
     <div>
-        <h2 id="rubrik">{{ rubrik }}</h2>
+        <h2 :id="rubrikId">{{ rubrik }}</h2>
         <f-sort-filter-dataset
             v-if="sortable"
             :data="inkomster"
@@ -193,6 +199,7 @@ const sortableAttributes = {
                     :rows="sortFilterResult"
                     :columns
                     :selectable
+                    :aria-labelledby="rubrikId"
                 ></f-table>
             </template>
         </f-sort-filter-dataset>
@@ -203,6 +210,7 @@ const sortableAttributes = {
             :rows="inkomster"
             :columns
             :selectable
+            :aria-labelledby="rubrikId"
             data-test="inline-table"
         ></f-table>
         <f-button size="medium" variant="secondary" data-test="add-row-button" @click="onAddRow">

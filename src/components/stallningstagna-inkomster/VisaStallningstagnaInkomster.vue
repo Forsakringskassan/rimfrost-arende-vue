@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId } from "vue";
 import { FSortFilterDataset, FTable, defineTableColumns } from "@fkui/vue";
 import { PERIODISERING_ETIKETT } from "./model/periodisering";
 import { type StallningstagenInkomst } from "./model/stallningstagen-inkomst";
@@ -71,6 +72,8 @@ const columns = defineTableColumns<StallningstagenInkomst>([
         type: "text:date",
     },
 ]);
+const rubrikId = useId();
+
 // attgora: Låt konsumenten välja vilka attribut som ska vara sorterbara
 const sortableAttributes = {
     bedomdInkomstBelopp: "Belopp",
@@ -82,7 +85,7 @@ const sortableAttributes = {
 
 <template>
     <div data-test="inkomster-container">
-        <h2 id="rubrik">{{ rubrik }}</h2>
+        <h2 :id="rubrikId">{{ rubrik }}</h2>
         <f-sort-filter-dataset v-if="sortable" :data="inkomster" :sortable-attributes show-sort show-filter>
             <template #default="{ sortFilterResult }">
                 <f-table
@@ -90,7 +93,7 @@ const sortableAttributes = {
                     :rows="sortFilterResult"
                     :columns
                     :selectable
-                    aria-labelledby="rubrik"
+                    :aria-labelledby="rubrikId"
                     data-test="inkomster-tabell"
                 ></f-table>
             </template>
@@ -101,7 +104,7 @@ const sortableAttributes = {
             :rows="inkomster"
             :columns
             :selectable
-            aria-labelledby="rubrik"
+            :aria-labelledby="rubrikId"
             data-test="inkomster-tabell"
         ></f-table>
     </div>

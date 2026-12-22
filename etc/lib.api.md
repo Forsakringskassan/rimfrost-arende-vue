@@ -14,6 +14,9 @@ import { PublicProps } from 'vue';
 // @public (undocumented)
 export const AndraStallningstagenInkomstFormModal: typeof __VLS_export_7;
 
+// @public
+export const INKOMSTTYP_ETIKETT: Record<StallningstagnaInkomsttyper, string>;
+
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_6" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
@@ -39,8 +42,6 @@ export interface StallningstagenInkomst {
     bedomdInkomstFrom: string;
     // (undocumented)
     bedomdInkomstTom: string;
-    // Warning: (ae-forgotten-export) The symbol "StallningstagnaInkomsttyper" needs to be exported by the entry point index.d.ts
-    //
     // (undocumented)
     bedomdInkomstTyp: StallningstagnaInkomsttyper;
     // Warning: (ae-forgotten-export) The symbol "Periodisering_2" needs to be exported by the entry point index.d.ts
@@ -73,6 +74,9 @@ export interface StallningstagenKostnad {
 //
 // @public (undocumented)
 export const StallningstagnaInkomster: typeof __VLS_export_3;
+
+// @public
+export type StallningstagnaInkomsttyper = "pgi" | "bgi" | "hushallsinkomst" | "inkomstformaga-fore-skatt" | "inkomstformaga-efter-skatt" | "livranteunderlag" | "antagandeinkomst" | "berakningsunderlag-for-dagpenning-till-totalforsvarspliktiga";
 
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_2" needs to be exported by the entry point index.d.ts
 //

@@ -5,3 +5,7 @@ export { default as RedigeraModalStallningstagnaInkomster } from "./RedigeraModa
 export { default as NyStallningstagenInkomstFormModal } from "./NyStallningstagenInkomstFormModal.vue";
 export { default as AndraStallningstagenInkomstFormModal } from "./AndraStallningstagenInkomstFormModal.vue";
 export { type StallningstagenInkomst } from "./model/stallningstagen-inkomst.ts";
+export {
+    type StallningstagnaInkomsttyper,
+    INKOMSTTYP_ETIKETT,
+} from "./model/stallningstagna-inkomsttyper.ts";

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTemplateRef } from "vue";
+import { useId, useTemplateRef } from "vue";
 import {
     type FCrudDatasetCommitCreate,
     type FCrudDatasetCommitDelete,
@@ -12,6 +12,7 @@ import {
 } from "@fkui/vue";
 import AndraStallningstagenInkomstFormModal from "./AndraStallningstagenInkomstFormModal.vue";
 import NyStallningstagenInkomstFormModal from "./NyStallningstagenInkomstFormModal.vue";
+import { dagensDatum } from "./model/dagens-datum.ts";
 import { PERIODISERING_ETIKETT } from "./model/periodisering.ts";
 import { type StallningstagenInkomst } from "./model/stallningstagen-inkomst.ts";
 import { INKOMSTTYP_ETIKETT } from "./model/stallningstagna-inkomsttyper.ts";
@@ -111,6 +112,7 @@ const columns = defineTableColumns([
 ]);
 
 const crud = useTemplateRef("crud");
+const rubrikId = useId();
 const { formModal, confirmModal } = useModal();
 
 // attgora: Låt konsumenten välja vilka attribut som ska vara sorterbara
@@ -127,12 +129,11 @@ function beskrivning(inkomst: StallningstagenInkomst): string {
 
 async function onCreate(commit: FCrudDatasetCommitCreate<StallningstagenInkomst>): Promise<void> {
     try {
-        const dagensDatum: string = new Date().toISOString().slice(0, 10);
         const nyInkomst = await formModal<StallningstagenInkomst>(NyStallningstagenInkomstFormModal, {
             props: {
                 heading: "Lägg till inkomst",
                 confirmText: "Lägg till",
-                datum: dagensDatum,
+                datum: dagensDatum(),
             },
         });
         commit(nyInkomst, `${beskrivning(nyInkomst)} har lagts till`);
@@ -171,20 +172,27 @@ async function onDelete(inkomst: StallningstagenInkomst, commit: FCrudDatasetCom
 </script>
 
 <template>
-    <h2 id="rubrik">{{ rubrik }}</h2>
+    <h2 :id="rubrikId">{{ rubrik }}</h2>
     <f-crud-dataset ref="crud" v-model="inkomster" :on-create :on-update :on-delete>
         <f-sort-filter-dataset v-if="sortable" :data="inkomster" :sortable-attributes show-sort show-filter>
             <template #default="{ sortFilterResult }">
                 <f-table
-                    ref="sortable-table"
                     v-model:selected-rows="selectedRows"
                     :rows="sortFilterResult"
                     :columns
                     :selectable
+                    :aria-labelledby="rubrikId"
                 ></f-table>
             </template>
         </f-sort-filter-dataset>
-        <f-table v-else v-model:selected-rows="selectedRows" :rows="inkomster" :columns :selectable></f-table>
+        <f-table
+            v-else
+            v-model:selected-rows="selectedRows"
+            :rows="inkomster"
+            :columns
+            :selectable
+            :aria-labelledby="rubrikId"
+        ></f-table>
         <template #add-button> Lägg till ny <span class="sr-only">inkomst</span> </template>
     </f-crud-dataset>
 </template>

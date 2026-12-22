@@ -16,6 +16,15 @@ När en inkomst läggs till sätts datum till dagens datum. Vid ändring går da
 
 Modulen hämtar ingen data själv. Värdapplikationen skickar in inkomsterna med `v-model` och får tillbaka ändringarna samma väg.
 
+:::warning Kräver FKUI 7 för redigering via modaler
+Redigering via modaler använder `FCrudDataset` från FKUI 7. Visningsläget (`readonly`) och inline-redigering fungerar även med FKUI 6.
+:::
+
+:::info Inline-redigering
+Vid inline-redigering kontrolleras att belopp, från och med, till och med och datum är ifyllda, men inte att till och med är efter från och med.
+En ny rad läggs till direkt i tabellen med tomma datum som handläggaren fyller i.
+:::
+
 ```import live-example
 stallningstagna-inkomster-live-example.vue
 ```

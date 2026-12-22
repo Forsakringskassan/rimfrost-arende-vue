@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import NyStallningstagenInkomstFormModal from "./NyStallningstagenInkomstFormModal.vue";
 import RedigeraModalStallningstagnaInkomster from "./RedigeraModalStallningstagnaInkomster.vue";
 import { stallningstagnaInkomster } from "./inkomst-data.ts";
+import { dagensDatum } from "./model/dagens-datum";
 import { type StallningstagenInkomst } from "./model/stallningstagen-inkomst";
 
 const formModal = vi.fn();
@@ -106,9 +107,7 @@ describe("RedigeraModalStallningstagnaInkomster", () => {
         expect(formModal.mock.calls[0][0]).toBe(
             NyStallningstagenInkomstFormModal,
         );
-        expect(formModal.mock.calls[0][1].props.datum).toBe(
-            new Date().toISOString().slice(0, 10),
-        );
+        expect(formModal.mock.calls[0][1].props.datum).toBe(dagensDatum());
         expect(commit).toHaveBeenCalledWith(
             inkomst,
             "PGI med belopp 420000 kr har lagts till",
