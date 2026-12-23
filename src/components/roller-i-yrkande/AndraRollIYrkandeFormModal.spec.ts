@@ -60,7 +60,7 @@ describe("AndraRollIYrkandeFormModal", () => {
         const { wrapper } = montera();
 
         expect(wrapper.get('[data-test="individ-static"]').text()).toContain(
-            "850101-1236, Anna Andersson",
+            "800113-9297, Anna Andersson",
         );
         expect(wrapper.find('[data-test="personnummer-input"]').exists()).toBe(
             false,

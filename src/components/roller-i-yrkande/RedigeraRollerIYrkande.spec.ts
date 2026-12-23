@@ -112,7 +112,7 @@ describe("RedigeraRollerIYrkande", () => {
 
         expect(commit).toHaveBeenCalledWith(
             utanNamn,
-            "900315-4565 som ställföreträdare har lagts till",
+            "800124-9286 som ställföreträdare har lagts till",
         );
     });
 

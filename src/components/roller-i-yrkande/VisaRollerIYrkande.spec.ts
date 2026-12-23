@@ -44,7 +44,7 @@ describe("VisaRollerIYrkande", () => {
 
         expect(rader).toHaveLength(4);
         expect(rader[0].text()).toContain(
-            "Person850101-1236Anna AnderssonSökande",
+            "Person800113-9297Anna AnderssonSökande",
         );
         expect(rader[3].text()).toContain(
             "Organisation556677-8899Djurkliniken ABOmbud",

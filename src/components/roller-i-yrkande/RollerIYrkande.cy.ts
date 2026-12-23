@@ -37,18 +37,18 @@ describe("RollerIYrkande", () => {
         new FCrudDatasetPageObject().addButton().click();
 
         cy.contains(".modal label", "Person").click();
-        cy.get('input[data-test="personnummer-input"]').type("199003154565");
+        cy.get('input[data-test="personnummer-input"]').type("198001249286");
         cy.get('select[data-test="roll-select"]').select("Ställföreträdare");
         cy.get(".modal button[type=submit]").click();
 
         cy.get("#antal").should("have.text", "3");
         const tabell = new FTablePageObject();
         tabell.cell({ row: 3, col: 1 }).should("contain.text", "Person");
-        tabell.cell({ row: 3, col: 2 }).should("contain.text", "900315-4565");
+        tabell.cell({ row: 3, col: 2 }).should("contain.text", "800124-9286");
         tabell
             .cell({ row: 3, col: 4 })
             .should("contain.text", "Ställföreträdare");
-        cy.get("#data").should("contain.text", '"varde":"19900315-4565"');
+        cy.get("#data").should("contain.text", '"varde":"19800124-9286"');
     });
 
     it("lägger till en organisation", () => {
@@ -73,7 +73,7 @@ describe("RollerIYrkande", () => {
         new FCrudDatasetPageObject().addButton().click();
 
         cy.contains(".modal label", "Person").click();
-        cy.get('input[data-test="personnummer-input"]').type("850101-1236");
+        cy.get('input[data-test="personnummer-input"]').type("800113-9297");
         cy.get('select[data-test="roll-select"]').select("Den som vårdas");
         cy.get(".modal button[type=submit]").click();
 
@@ -85,7 +85,7 @@ describe("RollerIYrkande", () => {
         new FCrudDatasetPageObject().addButton().click();
 
         cy.contains(".modal label", "Person").click();
-        cy.get('input[data-test="personnummer-input"]').type("850101-1237");
+        cy.get('input[data-test="personnummer-input"]').type("800113-9298");
         cy.get('select[data-test="roll-select"]').select("Ombud");
         cy.get(".modal button[type=submit]").click();
 
@@ -103,7 +103,7 @@ describe("RollerIYrkande", () => {
         new FCrudDatasetPageObject().addButton().click();
 
         cy.contains(".modal label", "Person").click();
-        cy.get('input[data-test="personnummer-input"]').type("850101-1236");
+        cy.get('input[data-test="personnummer-input"]').type("800113-9297");
         cy.get('select[data-test="roll-select"]').select("Sökande");
         cy.get(".modal button[type=submit]").click();
 
@@ -121,7 +121,7 @@ describe("RollerIYrkande", () => {
 
         cy.contains(".modal label", "Person").click();
         cy.get('select[data-test="roll-select"]').select("Sökande");
-        cy.get('input[data-test="personnummer-input"]').type("850101-1236");
+        cy.get('input[data-test="personnummer-input"]').type("800113-9297");
         cy.get('input[data-test="personnummer-input"]').blur();
         cy.get(".modal").should(
             "contain.text",
@@ -129,7 +129,7 @@ describe("RollerIYrkande", () => {
         );
 
         cy.get('input[data-test="personnummer-input"]').clear();
-        cy.get('input[data-test="personnummer-input"]').type("900315-4565");
+        cy.get('input[data-test="personnummer-input"]').type("800124-9286");
         cy.get('input[data-test="personnummer-input"]').blur();
         cy.get(".modal").should(
             "not.contain.text",
@@ -153,7 +153,7 @@ describe("RollerIYrkande", () => {
         montera();
         cy.get("tbody .icon-button").eq(0).click();
 
-        cy.get(".modal").should("contain.text", "850101-1236");
+        cy.get(".modal").should("contain.text", "800113-9297");
         cy.get('input[data-test="personnummer-input"]').should("not.exist");
         cy.get('select[data-test="roll-select"]').select("Den som vårdas");
         cy.get(".modal button[type=submit]").click();
@@ -165,7 +165,7 @@ describe("RollerIYrkande", () => {
             "contain.text",
             `"id":"${rollerIYrkande[0].id}"`,
         );
-        cy.get("#data").should("contain.text", '"varde":"19850101-1236"');
+        cy.get("#data").should("contain.text", '"varde":"19800113-9297"');
     });
 
     it("sparar inte en ändring till en roll som personen redan har", () => {

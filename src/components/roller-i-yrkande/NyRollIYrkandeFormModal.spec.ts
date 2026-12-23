@@ -110,7 +110,7 @@ describe("NyRollIYrkandeFormModal", () => {
         const varde = formVarde(wrapper);
         varde.individ.idTyp = "PERSONNUMMER";
         await nextTick();
-        varde.individ.varde = "19850101-1236";
+        varde.individ.varde = "19800113-9297";
         await nextTick();
 
         varde.individ.idTyp = "ORGANISATIONSNUMMER";
@@ -133,7 +133,7 @@ describe("NyRollIYrkandeFormModal", () => {
         const varde = formVarde(wrapper);
         varde.individ.idTyp = "PERSONNUMMER";
         await nextTick();
-        varde.individ.varde = "19850101-1236";
+        varde.individ.varde = "19800113-9297";
         await nextTick();
 
         expect(valideringar.get("roll-select")?.value).toEqual({

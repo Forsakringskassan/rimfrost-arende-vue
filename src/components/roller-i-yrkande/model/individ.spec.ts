@@ -5,12 +5,12 @@ import { type RollIYrkande } from "./roll-i-yrkande";
 const kopplingar: RollIYrkande[] = [
     {
         id: "a",
-        individ: { idTyp: "PERSONNUMMER", varde: "19850101-1236" },
+        individ: { idTyp: "PERSONNUMMER", varde: "19800113-9297" },
         yrkanderoll: "BAS_SOKANDE",
     },
     {
         id: "b",
-        individ: { idTyp: "PERSONNUMMER", varde: "19850101-1236" },
+        individ: { idTyp: "PERSONNUMMER", varde: "19800113-9297" },
         yrkanderoll: "BAS_DEN_SOM_VARDAS",
     },
     {
@@ -24,11 +24,11 @@ describe("normaliseraVarde", () => {
     it("ska tolka personnummer med 10 och 12 siffror lika", () => {
         expect.assertions(2);
         expect(
-            normaliseraVarde({ idTyp: "PERSONNUMMER", varde: "850101-1236" }),
-        ).toBe("19850101-1236");
+            normaliseraVarde({ idTyp: "PERSONNUMMER", varde: "800113-9297" }),
+        ).toBe("19800113-9297");
         expect(
-            normaliseraVarde({ idTyp: "PERSONNUMMER", varde: "198501011236" }),
-        ).toBe("19850101-1236");
+            normaliseraVarde({ idTyp: "PERSONNUMMER", varde: "198001139297" }),
+        ).toBe("19800113-9297");
     });
 
     it("ska tolka organisationsnummer med och utan bindestreck lika", () => {
@@ -53,15 +53,15 @@ describe("visaVarde", () => {
     it("ska visa personnummer med 10 siffror", () => {
         expect.assertions(1);
         expect(
-            visaVarde({ idTyp: "PERSONNUMMER", varde: "19850101-1236" }),
-        ).toBe("850101-1236");
+            visaVarde({ idTyp: "PERSONNUMMER", varde: "19800113-9297" }),
+        ).toBe("800113-9297");
     });
 
     it("ska visa plustecken för personer över 100 år, som FKUI", () => {
         expect.assertions(1);
         expect(
-            visaVarde({ idTyp: "PERSONNUMMER", varde: "19121212-1212" }),
-        ).toBe("121212+1212");
+            visaVarde({ idTyp: "PERSONNUMMER", varde: "19000101-9801" }),
+        ).toBe("000101+9801");
     });
 
     it("ska visa organisationsnummer med bindestreck", () => {
@@ -78,7 +78,7 @@ describe("upptagnaRoller", () => {
         expect(
             upptagnaRoller(kopplingar, {
                 idTyp: "PERSONNUMMER",
-                varde: "850101-1236",
+                varde: "800113-9297",
             }),
         ).toStrictEqual(["BAS_SOKANDE", "BAS_DEN_SOM_VARDAS"]);
     });
@@ -88,7 +88,7 @@ describe("upptagnaRoller", () => {
         expect(
             upptagnaRoller(
                 kopplingar,
-                { idTyp: "PERSONNUMMER", varde: "19850101-1236" },
+                { idTyp: "PERSONNUMMER", varde: "19800113-9297" },
                 "a",
             ),
         ).toStrictEqual(["BAS_DEN_SOM_VARDAS"]);
